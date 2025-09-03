@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=MyApp
+Comment=Minimal Qt + CMake app with icons
+Exec=MyApp
+Icon=myapp
+Terminal=false
+Categories=Utility;Qt;

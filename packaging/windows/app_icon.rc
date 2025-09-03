@@ -1,0 +1,2 @@
+// Resource script to embed the application icon into the Windows executable.
+IDI_ICON1 ICON "app.ico"
