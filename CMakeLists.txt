@@ -16,11 +16,12 @@ add_executable(WetendEmulatorGUI
     main.cpp
     mainwindow.cpp mainwindow.h mainwindow.ui
     util/named_type.h
+    resources/resources.qrc
 )
 target_link_libraries(WetendEmulatorGUI PRIVATE
-    Qt5::Core
-    Qt5::Gui
-    Qt5::Widgets
+    Qt${QT_VERSION_MAJOR}::Core
+    Qt${QT_VERSION_MAJOR}::Gui
+    Qt${QT_VERSION_MAJOR}::Widgets
 )
 
 add_custom_command(
@@ -30,10 +31,25 @@ add_custom_command(
           $<TARGET_FILE_DIR:WetendEmulatorGUI>/script
 )
 
-#install(TARGETS LayOut
+message(STATUS "CMAKE_INSTALL_BINDIR: ${CMAKE_INSTALL_BINDIR}")
+
+# Windows icon via .rc
+# if (WIN32)
+#     target_sources(MyApp PRIVATE packaging/windows/app_icon.rc)
+# endif()
+
+# Install rules
+# install(TARGETS WetendEmulatorGUI
 #    BUNDLE DESTINATION .
 #    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-#)
+# )
+
+# Linux desktop integration (optional)
+# if (UNIX AND NOT APPLE)
+#     # Install a desktop file and an icon to hicolor theme
+#     install(FILES packaging/linux/myapp.desktop DESTINATION share/applications)
+#     install(FILES assets/icons/app.png DESTINATION share/icons/hicolor/64x64/apps RENAME myapp.png)
+# endif()
 
 #qt_generate_deploy_app_script(
 #    TARGET LayOut

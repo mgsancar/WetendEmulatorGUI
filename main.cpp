@@ -23,7 +23,7 @@ int main(int argc, char *argv[])
 
     QCommandLineOption bin_folder_opt { { "bin_folder" , "bf" }, "Specify sentetich binary folder where bin files are stored.", "folder", QDir::homePath() };
     QCommandLineOption run_script_opt { { "run_script" , "rs" }, "Script file to run wetend emulator with given parameters.", "path", "script/run_in_screen.sh" };
-    QCommandLineOption emulator_path_opt { { "emulator_path" , "ep" }, "Wetend Emulator path.", "path", "WetendEmulatorCLI" };
+    QCommandLineOption emulator_path_opt { { "emulator_path" , "ep" }, "Wetend Emulator path.", "path", QCoreApplication::applicationDirPath() + "/WetendEmulatorCLI" };
     QCommandLineOption emulator_arg_opt { { "emulator_arg" , "ea" }, "Wetend Emulator Argument.", "argument", "replay_file" };
 
     cli.addOptions( { bin_folder_opt,
