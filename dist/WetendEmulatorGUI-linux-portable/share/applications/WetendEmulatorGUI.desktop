@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=WetendEmulatorGUI
+Comment=WetendEmulatorGUI
+Exec=${PWD}/run.sh
+Icon=WetendEmulatorGUI
+Terminal=false
+Categories=Utility;Qt;

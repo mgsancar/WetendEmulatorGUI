@@ -13,6 +13,10 @@
   <property name="windowTitle">
    <string>Wetend Emulator GUI</string>
   </property>
+  <property name="windowIcon">
+   <iconset resource="resources/resources.qrc">
+    <normaloff>:/icons/assets/icons/app.ico</normaloff>:/icons/assets/icons/app.ico</iconset>
+  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout_2">
     <item row="1" column="2">
@@ -124,6 +128,8 @@
  <tabstops>
   <tabstop>listView</tabstop>
  </tabstops>
- <resources/>
+ <resources>
+  <include location="resources/resources.qrc"/>
+ </resources>
  <connections/>
 </ui>
