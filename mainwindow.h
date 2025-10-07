@@ -45,7 +45,7 @@ private:
     QFileSystemModel *m_model;
     QGraphicsScene *m_scene;
     QString m_selectedFolderPath;
-    QString m_binFile;
+    QString m_binFolderPath;
 
     double currentZoom = 1.0;
     const double minZoom = 0.5;

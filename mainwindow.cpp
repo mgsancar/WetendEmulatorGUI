@@ -17,6 +17,7 @@
 
 MainWindow::MainWindow(const bin_folder& bin_folder, const run_script& run_script, const emulator_path& emulator, const emulator_arg& emulator_arg, QWidget *parent)
     : QMainWindow(parent)
+    , m_binFolderPath(bin_folder.get())
     , m_runScript(run_script.get())
     , m_emulatorCli(emulator.get())
     , m_emulatorArg(emulator_arg.get())
@@ -154,11 +155,10 @@ MainWindow::~MainWindow()
 
 void MainWindow::on_selectFolderBtn_clicked()
 {
-    QString folderPath = QFileDialog::getExistingDirectory(this, "Select Folder", QDir::homePath());
+    QString folderPath = QFileDialog::getExistingDirectory(this, "Select Folder", m_binFolderPath);
     if (!folderPath.isEmpty())
     {
-        QFileInfo info=QFileInfo(folderPath);
-        ui->lineEdit->setText(info.fileName());
+        ui->lineEdit->setText(folderPath);
         m_model->setRootPath(folderPath);
 
         ui->listView->setRootIndex(m_model->index(folderPath));
