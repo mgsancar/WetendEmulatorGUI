@@ -15,6 +15,7 @@ int main(int argc, char *argv[])
     QCoreApplication::setAttribute(Qt::AA_UseHighDpiPixmaps, true);
 #endif
     QApplication app(argc, argv);
+    QApplication::setApplicationVersion( FULL_APP_VERSION );
 
     std::setlocale( LC_ALL , "en_US.UTF-8" );
     std::setlocale( LC_NUMERIC , "en_US.UTF-8" );

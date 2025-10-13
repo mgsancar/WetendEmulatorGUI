@@ -33,6 +33,21 @@ add_custom_command(
 
 message(STATUS "CMAKE_INSTALL_BINDIR: ${CMAKE_INSTALL_BINDIR}")
 
+if (NOT DEFINED APP_VERSION)
+    set(APP_VERSION "v.0.0.0" CACHE STRING "Application version")
+endif()
+
+if (NOT DEFINED GIT_VERSION)
+    set(GIT_VERSION "------" CACHE STRING "Git version")
+endif()
+
+message(STATUS "Application Version: ${APP_VERSION}")
+message(STATUS "Git Version: ${GIT_VERSION}")
+
+set(FULL_APP_VERSION "${APP_VERSION} + ${GIT_VERSION}" CACHE STRING "Application version with git info")
+
+target_compile_definitions(WetendEmulatorGUI PRIVATE APP_VERSION="${APP_VERSION}" FULL_APP_VERSION="${FULL_APP_VERSION}" )
+
 # Windows icon via .rc
 # if (WIN32)
 #     target_sources(MyApp PRIVATE packaging/windows/app_icon.rc)

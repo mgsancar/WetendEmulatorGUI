@@ -27,6 +27,8 @@ MainWindow::MainWindow(const bin_folder& bin_folder, const run_script& run_scrip
 {
     ui->setupUi(this);
 
+    ui->statusbar->showMessage(APP_VERSION);
+
     m_proc = new QProcess(this);
     m_proc->setProcessChannelMode(QProcess::SeparateChannels);
 
