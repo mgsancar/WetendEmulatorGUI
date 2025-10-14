@@ -44,7 +44,9 @@ endif()
 message(STATUS "Application Version: ${APP_VERSION}")
 message(STATUS "Git Version: ${GIT_VERSION}")
 
-set(FULL_APP_VERSION "${APP_VERSION} + ${GIT_VERSION}" CACHE STRING "Application version with git info")
+set(FULL_APP_VERSION "${APP_VERSION} - ${GIT_VERSION}" CACHE STRING "Application full version with git info")
+
+message(STATUS "Application Full Version: ${FULL_APP_VERSION}")
 
 target_compile_definitions(WetendEmulatorGUI PRIVATE APP_VERSION="${APP_VERSION}" FULL_APP_VERSION="${FULL_APP_VERSION}" )
 
