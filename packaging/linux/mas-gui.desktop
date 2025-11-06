@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=MAS GUI
+Comment=Wetend Emulator GUI
+# start_gui.sh'ın tam yolu
+Exec=/home/gs/Desktop/mas/start_gui.sh
+# Çalışma dizini (uygulamanın relative kaynaklarına erişimi için faydalı)
+Path=/home/gs/Desktop/mas
+# Simge dosyan (png/ico olur)
+Icon=/home/gs/Desktop/mas/app.ico
+Terminal=false
+Categories=Utility;
+# İstersen GUI pencere sınıfını da eklersin (opsiyonel)
+StartupWMClass=WetendEmulatorGUI
+TryExec=/home/gs/Desktop/mas/start_gui.sh
